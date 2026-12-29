@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shvadron family history</title>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0b17);--ink:light-dark(#26101f,#f6ebf2);--soft:light-dark(#6b5263,#c9afc0);--tint:light-dark(#f6ecf3,#2b1525);--line:light-dark(#dcc8d5,#53334a);--plum:#3a1331;--coral:#ff927c;--link:light-dark(#8a1f5e,#ffb09f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(27px,3.2vw,36px)}h3{font-size:21px}
+p{margin:0;max-width:68ch}a{color:var(--link)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.band{padding:clamp(32px,4.5vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:22px}
+.tint{background:var(--tint)}
+.hero{background:var(--plum);color:#fff;padding-block:clamp(26px,3.4vw,44px) 18px}
+.hero .in{gap:14px}.hero p{color:#f0dbe8;font-size:18px;max-width:74ch}
+nav{background:var(--plum);padding:0 max(5vw,16px);display:flex;gap:6px;overflow-x:auto;position:relative}
+nav a{flex:none;color:#fff;padding:10px 14px 10px 0;min-height:44px;font-weight:600;text-underline-offset:4px}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+#tree{background:var(--plum);color:#fff;padding:6px 0 26px}
+.bar{padding:0 max(5vw,16px) 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px;color:#f0dbe8}
+.bar span{flex:1 1 300px}.bar button{min-width:44px;min-height:44px;background:none;border:1px solid #a27a95;border-radius:8px;color:#fff;padding:0 12px}
+.view{overflow:auto;padding:0 max(2vw,12px)}
+.size{margin:auto;position:relative}
+.canvas{position:relative;transform-origin:0 0}
+.canvas svg{position:absolute;inset:0;overflow:visible}
+.node{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:1px;text-align:start;background:#fff;color:#26101f;border:0;border-radius:7px;padding:7px 9px;font-size:14px;line-height:1.2}
+.node b{font-size:15px;line-height:1.12}.node small{font-size:13px;color:#6b5263}
+.node.Survived{background:var(--coral)}.node.Survived small{color:#4a1430}
+.node.Fate,.node.Family{background:#5a2b4d;color:#fff}.node.Fate small,.node.Family small{color:#f0dbe8}
+.node[aria-pressed=true]{outline:4px solid #fff;outline-offset:3px}
+.node:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.who{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.who.solo{grid-template-columns:minmax(0,1fr)}
+.who header{display:grid;gap:4px;margin-bottom:12px}.who h3{font-size:28px}.who [lang=he]{font-size:20px;color:var(--soft)}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:5px;padding:2px 8px;background:var(--tint);width:max-content}
+.tag.Survived{background:var(--coral);color:#26101f}.tag.Murdered{background:var(--ink);color:var(--bg)}
+dl{margin:0}dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0}.src{font-size:14px;color:var(--soft);display:block}
+.likely{font-size:14px;font-weight:700;color:var(--link)}
+.note{background:var(--tint);padding:12px 14px;border-radius:7px;margin-top:12px}
+.scans{display:flex;flex-wrap:wrap;gap:12px}.scans button{background:none;border:0;padding:0;flex:1 1 150px;max-width:300px;text-align:start;font-size:14px}
+.scans img{width:100%;display:block;border:1px solid var(--line);border-radius:4px;background:#fff}
+#all{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:34px 40px}
+#all .who{display:block}#all .scans{margin-top:12px}#all .scans button{max-width:110px;flex-basis:90px}
+#all dl>div{grid-template-columns:112px minmax(0,1fr)}
+.btn{min-height:44px;border-radius:8px;border:1px solid var(--ink);background:none;padding:8px 16px;font-weight:700;width:max-content;max-width:100%}
+ol.life{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.life li{border-top:8px solid var(--plum);padding-top:10px}.life li.gap{border-top:8px dotted var(--soft)}.life li.maybe{border-top:8px dashed var(--coral)}
+:root[data-theme=dark] .life li:not([class]){border-color:#b36d99}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .life li:not([class]){border-color:#b36d99}}
+.life b{display:block;font:700 22px/1.15 "Frank Ruhl Libre",Georgia,serif}.life strong{display:block;margin:3px 0}.life span{font-size:16px;color:var(--soft)}
+.jobs{display:grid;gap:0}.job{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.25fr);gap:6px 22px;padding:20px 0;border-top:1px solid var(--line)}
+.job input{width:26px;height:26px;margin:0;accent-color:#8a1f5e}.job label h3{cursor:pointer}.job label{display:grid;gap:4px}
+.job .txt{display:grid;gap:8px}.job.done h3{text-decoration:line-through;color:var(--soft)}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}details summary::before{content:"+";font-size:22px;width:16px}details[open]>summary::before{content:"–"}
+pre{white-space:pre-wrap;font:16px/1.5 Assistant,Arial,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:14px;margin:0 0 10px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:11px 14px 11px 0;border-top:1px solid var(--line)}thead th{border:0;color:var(--soft);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 36px}
+.cols ul{margin:8px 0 0;padding:0;list-style:none}.cols li{padding:8px 0;border-top:1px solid var(--line);font-size:16px}.cols li a{font-weight:700}
+.plain{margin:0;padding-inline-start:20px;display:grid;gap:8px;max-width:74ch}
+dialog{border:0;padding:0;border-radius:8px;max-width:min(960px,96vw);width:100%;max-height:94vh;background:#fff}dialog img{width:100%;display:block}dialog button{position:sticky;top:8px;left:8px;margin:8px;min-height:44px;padding:0 16px;background:var(--plum);color:#fff;border:0;border-radius:8px;font-weight:700}dialog::backdrop{background:#000b}
+footer{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:34px minmax(0,1fr)}.job .txt{grid-column:2}dl>div,#all dl>div{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700}.stack td:first-child{font-weight:700}.stack td:first-child::before{content:""}}
+</style></head><body>
+<section class="band hero"><div class="in"><h1>Shimshon Shvadron and his family</h1>
+<p>He recorded 12 relatives as murdered, in 16 pages of testimony at Yad Vashem. From those pages and other records, this is the family I could rebuild. One cousin he believed dead probably survived. How Shimshon himself survived is still unknown.</p></div></section>
+<nav aria-label="Sections"><a href="#tree">Family tree</a><a href="#life">His life</a><a href="#missing">Still to get</a><a href="#ask">Ask the family</a><a href="#clashes">Conflicts</a><a href="#others">Unlinked names</a><a href="#searched">Searched</a></nav>
+<section id="tree" aria-label="Family tree"><div class="bar"><span>Choose a person to see details and sources. Solid lines are documented; dashed lines are likely, not proven. Scroll sideways to reach the Kraków branch.</span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+<div class="view" id="view" tabindex="0" aria-label="Family tree, scrollable"><div class="size" id="size"><div class="canvas" id="canvas"></div></div></div></section>
+<section class="band" id="person"><div class="in"><div id="panel" aria-live="polite"></div><button class="btn" id="every" aria-expanded="false">Show everyone’s details</button><div id="all" hidden></div></div></section>
+<section class="band tint" id="life"><div class="in"><h2>His life has two gaps: the war, and the ten years before Israel</h2><ol class="life" id="lifeList"></ol></div></section>
+<section class="band" id="missing"><div class="in"><h2>What I couldn’t get, and how you can</h2><p>In order of value. The first three come with a letter you can copy. Ticks are saved in this browser only.</p><div class="jobs" id="jobs"></div></div></section>
+<section class="band tint" id="ask"><div class="in"><h2>Questions only the family can answer</h2><ul class="plain">
+<li>Is the family Kohanim? The famous rabbinic Schwadrons of Brzeżany and Złoczów were. I found no document linking him to them.</li>
+<li>Did anyone hear him mention Russia, the army, Siberia, Pieszyce or Wrocław? Did he speak Russian?</li>
+<li>Where and when did he marry the mother of his son, and did they come to Israel together? Her papers may name his town or route.</li>
+<li>When did he die, and where is he buried?</li>
+<li>Did he receive reparations from Germany? Those claims usually contain a wartime life story.</li>
+<li>Does anyone have his identity card, immigration certificate, old photos or letters from Poland?</li>
+<li>Did he ever mention a cousin in Łódź, a doctor?</li></ul></div></section>
+<section class="band" id="clashes"><div class="in"><h2>Where the sources disagree</h2><p>The 1957 pages were filled in by a clerk. The 1983 pages are in his own hand, 26 years later. Neither set is always right.</p><table class="stack"><thead><tr><th>Question</th><th>One source</th><th>Another source</th><th>What I would trust</th></tr></thead><tbody id="clashRows"></tbody></table></div></section>
+<section class="band tint" id="others"><div class="in"><h2>Names I found but could not link to him</h2><p>A shared surname or town is a lead, not proof of kinship. Most link to the original record.</p><div class="cols" id="otherList"></div></div></section>
+<section class="band" id="searched"><div class="in"><h2>Searched, with no trace of him</h2><ul class="plain">
+<li>The Polish index of people repressed by the Soviets, and the Russian “Open List” of Soviet victims.</li>
+<li>125 of the 131 inventories the Jewish Historical Institute has online. Of the other six, three matter and are listed above.</li>
+<li>The translated memorial books of Zbaraż, Zborów, Złoczów and Berezhany.</li>
+<li>Web searches in Hebrew, English, Polish and Russian.</li></ul>
+<p>Not finding him in an index does not prove he was never there: many indexes are incomplete, and his name has many spellings.</p>
+<footer>Researched and written by Claude, an AI model, at the family’s request, as of 29 December 2026. Check the sources before relying on a detail. “Page of testimony” means a form submitted to Yad Vashem in memory of a victim.</footer></div></section>
+<dialog id="box" aria-label="Scanned form"><button id="shut">Close</button><img id="big" alt=""></dialog>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const by=Object.fromEntries(people.map(p=>[p.id,p]));
+const W=136,H=88,P=158,X=c=>10+c*P,Y=[52,200,368,570,690];
+// id: [column, y, width]
+const at={holzman:[4.15,Y[0],240],kornweitz:[0,Y[1]],moshe:[2,Y[1]],fani:[3,Y[1]],roza:[6,Y[1]],salo:[7,Y[1]],hirszberg:[9,Y[1]],
+mina:[0,Y[2]],shimshon:[1,Y[2]],natan:[2,Y[2]],rozaN:[2,Y[2]+H+12],markus:[3,Y[2]],pepa:[3,Y[2]+H+12],jakub:[4,Y[2]],adela:[5,Y[2]],lota:[6,Y[2]],oskar:[7,Y[2]],marian:[8,Y[2]],zofia:[9,Y[2]],
+dad:[1,Y[3]],you:[1,Y[4]],janina:[8.5,Y[3]]};
+const wd=i=>at[i][2]||W,mx=i=>X(at[i][0])+wd(i)/2,top=i=>at[i][1],bot=i=>at[i][1]+H,mid=i=>at[i][1]+H/2;
+const full=X(9)+W+10,tall=Y[4]+H+14;
+const ln=(d,dash)=>`<path d="${d}" fill="none" stroke="#e9c9dc" stroke-width="2.5"${dash?' stroke-dasharray="7 6"':''}/>`;
+const wed=(a,b,dash)=>ln(`M${X(at[a][0])+W} ${mid(a)}H${X(at[b][0])}`,dash);
+const kids=(a,b,list)=>{const u=(mx(a)+mx(b))/2,y=334;let s=ln(`M${u} ${mid(a)}V${y}`);const sure=list.filter(k=>k!=='adela').map(mx);s+=ln(`M${Math.min(...sure,u)} ${y}H${Math.max(...sure,u)}`);if(list.includes('adela'))s+=ln(`M${Math.min(...sure)} ${y}H${mx('adela')}`,1);return s+list.map(k=>ln(`M${mx(k)} ${y}V${top(k)}`,k==='adela')).join('')};
+const down=(a,b)=>ln(`M${mx(a)} ${bot(a)}V${top(b)}`);
+const txt=(x,y,t)=>`<text x="${x}" y="${y}" fill="#fff" font-size="14" text-anchor="middle" font-family="Assistant,Arial,sans-serif">${t}</text>`;
+let s=wed('moshe','fani')+wed('roza','salo')+wed('mina','shimshon',1)+wed('marian','zofia',1)+kids('moshe','fani',['shimshon','natan','markus','jakub'])+kids('roza','salo',['adela','lota','oskar','marian']);
+s+=down('kornweitz','mina')+down('hirszberg','zofia')+down('natan','rozaN')+down('markus','pepa')+down('shimshon','dad')+down('dad','you');
+s+=ln(`M${mx('janina')} ${mid('marian')}V${top('janina')}`,1);
+s+=ln(`M${X(4.15)} ${mid('holzman')}H${mx('fani')}V${top('fani')}`)+ln(`M${X(4.15)+240} ${mid('holzman')}H${mx('roza')}V${top('roza')}`,1);
+s+=ln(`M${mx('moshe')} ${top('moshe')}V24H${mx('salo')}V${top('salo')}`,1);
+s+=txt((mx('moshe')+mx('salo'))/2,17,'probably brothers')+txt(mx('roza')-62,mid('holzman')-9,'probably sisters');
+$('canvas').style.cssText=`width:${full}px;height:${tall}px`;
+$('canvas').innerHTML=`<svg width="${full}" height="${tall}" aria-hidden="true">${s}</svg>`+Object.keys(at).map(i=>{const p=by[i];return `<button class="node ${p.st.split(' ')[0]}" data-p="${i}" aria-pressed="false" style="left:${X(at[i][0])}px;top:${top(i)}px;width:${wd(i)}px;height:${H}px"><b>${esc(short(p))}</b><small>${esc(p.c)}</small>${p.st==='Family'?'':`<small>${p.st}</small>`}</button>`}).join('');
+function short(p){return ({shimshon:'Shimshon',mina:'Mina, née Kornweitz',moshe:'Moshe-Yehuda (Moritz)',fani:'Fani, née Holzman',natan:'Natan (Nadek)',rozaN:'Roza, Natan’s wife',markus:'Markus (Mundek)',pepa:'Pepa, Markus’s wife',jakub:'Jakub (Kuba)',roza:'Roza, née Holzman',salo:'Salo (Salomon)',adela:'Adela',lota:'Lota',oskar:'Oskar Jakub',marian:'Dr. Marian (Maniek)',zofia:'Zofia, née Hirszberg',janina:'Janina',dad:'His son'})[p.id]||p.n}
+const link=k=>{const[a,u]=src[k];return u?`<a href="${u}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)};
+const scan=n=>{const c=String(n).includes('mother');return `<button data-img="forms/${n}.jpg"><img loading="lazy" src="forms/${n}.jpg" alt="${c?'Handwritten line: Roza, née Holzman':'Scanned page of testimony'}">${c?'“Roza, née Holzman”, from an acquaintance’s page for Oskar':'Form '+n+', '+([194,208,212,216,226].includes(n)?'1983':'1957')}</button>`};
+const card=p=>`<article class="who${p.forms.length?'':' solo'}"><div><header><h3>${esc(p.n)}</h3>${p.he?`<span lang="he" dir="rtl" style="text-align:left">${esc(p.he)}</span>`:''}<p>${esc(p.rel)}</p>${p.st==='Family'?'':`<span class="tag ${p.st.split(' ')[0]}">${p.st}</span>`}</header><dl>${p.f.map(([l,t,k,q])=>`<div><dt>${esc(l)}${q?`<br><span class="likely">${q==='possible'?'Possible':'Likely'}</span>`:''}</dt><dd>${esc(t)}${k.length?`<span class="src">Source: ${k.map(link).join(', ')}</span>`:''}</dd></div>`).join('')}</dl>${p.x?`<p class="note">${esc(p.x)}</p>`:''}</div>${p.forms.length?`<div class="scans">${p.forms.map(scan).join('')}</div>`:''}</article>`;
+const pick=i=>{document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.p===i));$('panel').innerHTML=card(by[i])};
+$('canvas').addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;pick(n.dataset.p);const r=$('person').getBoundingClientRect();if(r.top>innerHeight*.7)$('person').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+pick('shimshon');
+let z=1;const room=()=>{const c=getComputedStyle($('view'));return $('view').clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-2};const zoom=v=>{z=Math.max(.35,Math.min(1.5,v));$('canvas').style.transform=`scale(${z})`;$('size').style.cssText=`width:${full*z}px;height:${tall*z}px`};
+const fit=()=>zoom(room()/full);
+zoom(1);if(room()>full*.8)zoom(Math.min(1,room()/full));
+$('in').onclick=()=>zoom(z+.15);$('out').onclick=()=>zoom(z-.15);$('fit').onclick=fit;
+$('every').onclick=()=>{const a=$('all'),o=a.hidden;if(!a.innerHTML)a.innerHTML=people.filter(p=>p.st!=='Family').map(card).join('');a.hidden=!o;$('every').setAttribute('aria-expanded',o);$('every').textContent=o?'Hide everyone’s details':'Show everyone’s details'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(b){$('big').src=b.dataset.img;$('big').alt=b.querySelector('img').alt;$('box').showModal();$('box').scrollTop=0}});
+$('shut').onclick=()=>$('box').close();$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
+$('lifeList').innerHTML=life.map(([d,t,x,c])=>`<li${c?` class="${c}"`:''}><b>${esc(d)}</b><strong>${esc(t)}</strong><span>${esc(x)}</span></li>`).join('');
+let done={};try{done=JSON.parse(localStorage.getItem('shv-done'))||{}}catch{}
+$('jobs').innerHTML=todo.map(j=>`<div class="job${done[j.id]?' done':''}"><input type="checkbox" id="job-${j.id}"${done[j.id]?' checked':''}><label for="job-${j.id}"><h3>${esc(j.t)}</h3><span>${esc(j.w)}</span></label><div class="txt"><p><b>What it could tell you:</b> ${esc(j.get)}</p><p><b>Why I couldn’t, and what to ask:</b> ${esc(j.why)}</p>${j.u?`<p><a href="${j.u}" target="_blank" rel="noopener">Open the site</a></p>`:''}${j.ask?`<details><summary>Letter to copy</summary><pre id="ask-${j.id}">${esc(j.ask)}</pre><button class="btn" data-copy="ask-${j.id}">Copy letter</button></details>`:''}</div></div>`).join('');
+$('jobs').addEventListener('change',e=>{const i=e.target.id.slice(4);done[i]=e.target.checked;e.target.closest('.job').classList.toggle('done',e.target.checked);try{localStorage.setItem('shv-done',JSON.stringify(done))}catch{}});
+$('jobs').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=$(b.dataset.copy);try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(t);b.textContent='Selected: press copy'}setTimeout(()=>b.textContent='Copy letter',2500)});
+const heads=['Question','One source','Another source','What I would trust'];
+$('clashRows').innerHTML=clash.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${heads[i]}">${esc(c)}</td>`).join('')}</tr>`).join('');
+$('otherList').innerHTML=others.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(([n,t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a><br>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+}</script></body></html>
