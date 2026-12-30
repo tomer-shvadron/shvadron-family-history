@@ -3,6 +3,8 @@ const KENN = 'Kraków card file, February 1941';
 const src = {
   family: ['Told by the family'],
   halM: ['A niece’s page for Mundek, 1999', YV(1138294)], halP: ['A page for Pepa by the same niece, 1999', YV(1166880)],
+  pk698: ['Zamość memorial book, 1957'], pk801: ['Zamość memorial book, 1957'], pk601: ['Zamość memorial book, 1957'], pk842: ['Zamość memorial book, 1957'],
+  hubR: ['Zamość residents list, 1939–42', YV(15122572)],
   resB: ['Zamość residents list, 1939–42'], resS: ['Zamość residents list, 1939–42'], resF: ['Zamość residents list, 1939–42'],
   sem: ['Study of police cases against Jews, 1945–56', 'https://czasopisma.ipn.gov.pl/index.php/pjs/article/download/2153/2312/3427'],
   stola: ['History of Jewish emigration from Poland', 'https://www.prchiz.pl/storage/app/media/2017/00/dariusz-stola/jewish-emigration-from-communist-poland.pdf'],
@@ -49,6 +51,7 @@ const people = [
   x:'Yad Vashem shows 1912 as his birth year, but neither form behind that record states it. I kept October 1910.'},
  {id:'batsheva', n:'Bat-Sheva Shvadron', he:'בת-שבע שוודרון', c:'1920–1991', st:'Survived', rel:'Shimshon’s wife. Her maiden name is known but left out of this public page.', forms:['grave-bat-sheva'], f:[
   ['Born','1920. She grew up in Zamość, Poland.',['family']],
+  ['Other forms of her name','Szejwa, Sheva, Batszewa. All are forms of Bat-Sheva.',['resB','hub']],
   ['On a Zamość list','A Szejwa with her maiden name, single, born 1 August 1920 in Zamość, is on the list of the town’s Jewish residents at Spadek 22. The name, year and town all fit. The entry names no parents.',['resB'],'likely'],
   ['Parents','Shalom and Chaya-Rachya.',['graveB']],
   ['In the war','She and her family are thought to have fled to Russia. Her cousin Pesza is recorded in Vinnytsia, Soviet Ukraine, so part of the family did go east.',['family','pes'],'likely'],
@@ -58,11 +61,24 @@ const people = [
   x:'The clerk wrote her name as “Sheva”, and Yad Vashem indexes her as “Sheiva”, “Tova” and even “Shvagron”. That is why these pages are hard to find. She recorded no parents, brothers or sisters as murdered. Being on the residents list does not mean she stayed: another family of five on the same list matches one deported from Volhynia to the Urals in 1940.'},
  {id:'bparents', n:'Shalom and Chaya-Rachya', he:'שלום וחיה-רכיה', c:'Bat-Sheva’s parents', st:'Fate not found', rel:'Bat-Sheva’s parents.', forms:['grave-bat-sheva'], f:[
   ['Named','On Bat-Sheva’s gravestone. Their surname is left out of this public page.',['graveB','family']],
-  ['Not found','Their dates and fate. I found neither of them on the Zamość residents list or in Soviet records.',[]]]},
- {id:'szandla', n:'Szandla Fajga', he:'', c:'Born 1914', st:'Fate not found', rel:'Probably Bat-Sheva’s sister.', forms:[], f:[
+  ['Other forms of their names','Szalom, Szulim. Chaja; her second name may be a form of Rachel.',[]],
+  ['Daughters','Bat-Sheva. Probably also Szandla Fajga and Sura, and possibly Pesha-Reizl.',['graveB','resF','resS','pk698'],'likely'],
+  ['Not found','Their dates and fate. I found neither of them on the Zamość residents list, in Soviet records or in the memorial book’s list of the dead.',[]]]},
+ {id:'pesha', n:'Pesha-Reizl', he:'פעשע-רייזל', c:'Possibly a sister', st:'Fate not found', rel:'Possibly Bat-Sheva’s sister, the one the family remembers as Peisa.', forms:['zamosc-dressmakers','zamosc-youth'], f:[
+  ['Other forms of her name','Pesza-Rajzla in Polish. Short forms: Peisa, Pesia, Pesza, Reizl.',[]],
+  ['Work','Worked for Paya Bott, a well-known dressmaker in Zamość. In the photo she is seated, first from the right.',['pk698']],
+  ['Youth activist','Named in a photo of a group of young activists. She is seated on the left.',['pk801']],
+  ['Bat-Sheva’s sister','The surname and town fit, and Peisa is a short form of Pesha. Szandla Fajga was a seamstress too. Nothing I found names her parents.',['family','pk698','resF'],'possible'],
+  ['A naming clue','Bat-Sheva’s cousins were called Pesza and Rejzl. If both families named girls after the same relative, a sister called Pesha-Reizl fits.',['pes','rej'],'possible'],
+  ['Not found','Her age, married name and fate. She is not on the 1939–42 Zamość residents list under her maiden name, so she may have married or left.',[]]],
+  x:'Check that “Peisa” is not the cousin, Pesza Huber, who died in 1941.'},
+ {id:'szandla', n:'Szandla Fajga', he:'שיינדל פייגע', c:'Born 1914', st:'Fate not found', rel:'Probably Bat-Sheva’s sister.', forms:['zamosc-library'], f:[
+  ['Other forms of her name','Sheindl or Shayndl Feiga.',[]],
   ['Born','15 May 1914, Zamość. Single.',['resF']],['Work','Seamstress.',['resF']],
-  ['Bat-Sheva’s sister','Same surname and same address, Spadek 22. The entry names no parents.',['resF','resB'],'likely']]},
- {id:'sura', n:'Sura', he:'', c:'Born 1917', st:'Fate not found', rel:'Probably Bat-Sheva’s sister.', forms:[], f:[
+  ['Bat-Sheva’s sister','Same surname and same address, Spadek 22. The entry names no parents.',['resF','resB'],'likely'],
+  ['Perhaps in a photo','A Shayndl with the same surname is the woman in this picture, taken at a workers’ library in Zamość on 1 January 1939. She was also active in the domestic workers’ union. The name fits, but it was common.',['pk601','pk842'],'possible']]},
+ {id:'sura', n:'Sura', he:'שרה', c:'Born 1917', st:'Fate not found', rel:'Probably Bat-Sheva’s sister.', forms:[], f:[
+  ['Other forms of her name','Sara, Sore, Surcia.',[]],
   ['Born','9 January 1917, Zamość. Single.',['resS']],
   ['Bat-Sheva’s sister','Same surname and same address, Spadek 22. The entry names no parents.',['resS','resB'],'likely']]},
  {id:'huber', n:'Chana and Avraham Huber', he:'חנה ואברהם הובר', c:'Chana born 1900', st:'Chana murdered', rel:'Bat-Sheva’s aunt and uncle.', forms:[657606], f:[
@@ -70,7 +86,8 @@ const people = [
   ['Died','Chana: Tomaszów, “1941”. I found no page for Avraham.',['hub']],
   ['How they are related','Bat-Sheva signed as Chana’s “sister’s daughter”, so Chana and Chaya-Rachya were probably sisters.',['hub'],'likely']]},
  {id:'rejzl', n:'Rejzl Huber', he:'רייזל הובר', c:'Born 1920', st:'Murdered', rel:'Bat-Sheva’s cousin.', forms:[657593], f:[
-  ['Born','1920, Zamość. Parents Avraham and Chana.',['rej']],['Married','Her husband also perished. His name appears to be Leizer.',['rej']],['Died','Belzec, “1941”.',['rej']]]},
+  ['Born','1920, Zamość. Parents Avraham and Chana.',['rej']],['Married','Her husband also perished. His name appears to be Leizer.',['rej']],['Died','Belzec, “1941”.',['rej']],
+  ['Perhaps on a Zamość list','A married Rajzla Huber, born 15 July 1916, lived at Młyńska 29. The birth year is four years off.',['hubR'],'possible']]},
  {id:'pesza', n:'Pesza Huber', he:'פשה הובר', c:'Born 1921', st:'Murdered', rel:'Bat-Sheva’s cousin.', forms:[657590], f:[
   ['Born','1921, Zamość. Parents Avraham and Chana.',['pes']],['Married','Her husband also perished. The form does not name him.',['pes']],['Died','Vinnytsia, Soviet Ukraine, 1941.',['pes']]]},
  {id:'mina', n:'Mina (Minka) Shvadron', he:'מינקה, לבית קורנבייץ', c:'Born 1920', st:'Murdered', rel:'Probably Shimshon’s first wife. Née Kornweitz.', forms:[208], f:[
@@ -175,11 +192,15 @@ const todo = [
  {id:'zamosc', t:'Bat-Sheva’s family in Zamość', top:1, w:'State Archive in Zamość', u:'https://www.zamosc.ap.gov.pl/',
   get:'Shows whether the Szejwa of Spadek 22 is Bat-Sheva, by naming her parents. It may also show the rest of the household.',
   why:'Yad Vashem shows only a summary of the residents list, with no parents for her. Birth records from 1920 are now old enough to be open.',
-  ask:'Dear Sir or Madam,\n\nI am looking for records of my mother’s / grandmother’s family in Zamość.\n\nSzejwa (Bat-Sheva) [ADD MAIDEN NAME], born 1 August 1920 in Zamość, daughter of Szulim / Szalom and Chaja (Chaja Rachla or similar). Address around 1939: Spadek 22.\nProbable sisters at the same address: Szandla Fajga, born 15 May 1914, and Sura, born 9 January 1917.\n\nCould you please check:\n1. The Jewish birth records of Zamość for these three births.\n2. The marriage record of Szulim / Szalom [ADD SURNAME] and Chaja.\n3. The registers of residents for Spadek 22, and the lists of Jewish residents from 1939–1942.\n\nPlease let me know about any fees first.\n\nThank you.'},
+  ask:'Dear Sir or Madam,\n\nI am looking for records of my mother’s / grandmother’s family in Zamość.\n\nSzejwa (Bat-Sheva) [ADD MAIDEN NAME], born 1 August 1920 in Zamość, daughter of Szulim / Szalom and Chaja (Chaja Rachla or similar). Address around 1939: Spadek 22.\nProbable sisters at the same address: Szandla Fajga, born 15 May 1914, and Sura, born 9 January 1917.\nPossible older sister: Pesza Rajzla (Pesia), born about 1900–1915.\n\nCould you please check:\n1. The Jewish birth records of Zamość for these births, and any other children of the same parents.\n2. The marriage record of Szulim / Szalom [ADD SURNAME] and Chaja.\n3. The registers of residents for Spadek 22, and the lists of Jewish residents from 1939–1942.\n\nPlease let me know about any fees first.\n\nThank you.'},
+ {id:'zamorg', t:'People who may remember her family', top:1, w:'Organization of Zamość Jews in Israel', u:'https://zamosc-jews.com/',
+  get:'Members’ lists, photos, or contact with other descendants. They may know who Pesha-Reizl and Shayndl were.',
+  why:'Its website names a few people with her surname but has no family lists. The letter is in Hebrew.',
+  ask:'שלום רב,\n\nאני מחפש/ת מידע על משפחתה של אמי / סבתי, בת-שבע (שבע) שוודרון לבית [שם נעורים], ילידת זמושץ 1920, בתם של שלום וחיה.\n\nככל הידוע היו לה אחיות: פסיה (אולי פשה-רייזל), ואולי גם שיינדל פייגה (ילידת 1914) ושרה (ילידת 1917). ייתכן שהמשפחה גרה ברחוב ספאדק 22.\n\nפשה-רייזל ושיינדל מופיעות בתמונות בפנקס זמושץ.\n\nהאם יש בידיכם רשימות של יוצאי העיר, תמונות או קשר עם בני המשפחה מזמושץ?\n\nתודה רבה'},
  {id:'ushmm', t:'A free search by the US Holocaust Museum', top:1, w:'Holocaust Survivors and Victims Resource Center, Washington', u:'https://www.ushmm.org/remember/resources-holocaust-survivors-victims/individual-research',
   get:'Its staff search for free, including the Arolsen records I could not open. It also holds a copy of the Pieszyce file.',
   why:'Needs a personal request. Email: resource-center@ushmm.org.',
-  ask:'Hello,\n\nI would like to request a search for my father / grandfather, Shimshon Shvadron (also Samson or Szymszon Szwadron / Schwadron, nickname Salek), born October 1910, probably in the Tarnopol area, Poland. Parents: Moshe-Yehuda (Moritz) and Fani née Holzman. He survived the Holocaust and came to Israel around 1957.\n\nPlease search the ITS Digital Archive and your other collections. Please also check RG-15.107M (TOZ, collection 324), file 1023, Pieszyce branch, membership declarations 1946–1947, for Szwadron Samson, and file 394 for Schwadron Maurycy.\n\nHis wife before the war was probably Mina née Kornweitz, born 4 August 1920 in Tarnopol. Please check for any children of theirs.\n\nPlease also search for his later wife, Bat-Sheva (Batszewa, Szejwa) née [ADD MAIDEN NAME], born 1920 in Zamość, daughter of Szalom / Szulim and Chaja. She may have spent the war in the Soviet Union, perhaps with sisters Szandla Fajga (born 1914) and Sura (born 1917).\n\nThank you.'},
+  ask:'Hello,\n\nI would like to request a search for my father / grandfather, Shimshon Shvadron (also Samson or Szymszon Szwadron / Schwadron, nickname Salek), born October 1910, probably in the Tarnopol area, Poland. Parents: Moshe-Yehuda (Moritz) and Fani née Holzman. He survived the Holocaust and came to Israel around 1957.\n\nPlease search the ITS Digital Archive and your other collections. Please also check RG-15.107M (TOZ, collection 324), file 1023, Pieszyce branch, membership declarations 1946–1947, for Szwadron Samson, and file 394 for Schwadron Maurycy.\n\nHis wife before the war was probably Mina née Kornweitz, born 4 August 1920 in Tarnopol. Please check for any children of theirs.\n\nPlease also search for his later wife, Bat-Sheva (Batszewa, Szejwa) née [ADD MAIDEN NAME], born 1920 in Zamość, daughter of Szalom / Szulim and Chaja. She may have spent the war in the Soviet Union, perhaps with sisters Szandla Fajga (born 1914), Sura (born 1917) and Pesza Rajzla (Pesia).\n\nThank you.'},
  {id:'ipn', t:'Their emigration and police files, 1949–57', top:1, w:'Institute of National Remembrance (IPN), Poland', u:'https://archiwum.ipn.gov.pl/',
   get:'The best chance of proving the family story. A passport file can hold a photo, a life story and the reason for leaving. A police file would show whether he was watched as a Zionist.',
   why:'Its catalogue of people under surveillance has no Szwadron or Schwadron, but it does not cover everyone. The search of its full inventory ignores my queries. Ask the staff to check.',
