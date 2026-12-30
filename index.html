@@ -68,31 +68,37 @@ footer{font-size:15px;color:var(--soft)}
 @media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:34px minmax(0,1fr)}.job .txt{grid-column:2}dl>div,#all dl>div{grid-template-columns:minmax(0,1fr)}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700}.stack td:first-child{font-weight:700}.stack td:first-child::before{content:""}}
 </style></head><body>
-<section class="band hero"><div class="in"><h1>Shimshon Shvadron and his family</h1>
-<p>He recorded 12 relatives as murdered, in 16 pages of testimony at Yad Vashem. From those pages and other records, this is the family I could rebuild. One cousin he believed dead probably survived. How Shimshon himself survived is still unknown.</p></div></section>
-<nav aria-label="Sections"><a href="#tree">Family tree</a><a href="#life">His life</a><a href="#missing">Still to get</a><a href="#ask">Ask the family</a><a href="#clashes">Conflicts</a><a href="#others">Unlinked names</a><a href="#searched">Searched</a></nav>
-<section id="tree" aria-label="Family tree"><div class="bar"><span>Choose a person to see details and sources. Solid lines are documented; dashed lines are likely, not proven. Scroll sideways to reach the Kraków branch.</span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+<section class="band hero"><div class="in"><h1>Shimshon and Bat-Sheva Shvadron</h1>
+<p>They recorded 15 murdered relatives at Yad Vashem. From those pages, their gravestones and other records, this is the family I could rebuild. After the war Shimshon was probably headmaster of a Jewish school in Jawor, Poland. Bat-Sheva probably appears on a 1939–42 list in Zamość with two sisters. How either of them survived the war is still unknown.</p></div></section>
+<nav aria-label="Sections"><a href="#tree">Family tree</a><a href="#life">Their lives</a><a href="#missing">Still to get</a><a href="#ask">Ask the family</a><a href="#clashes">Conflicts</a><a href="#others">Unlinked names</a><a href="#searched">Searched</a></nav>
+<section id="tree" aria-label="Family tree"><div class="bar"><span>Choose a person to see details and sources. Solid lines are documented; dashed lines are likely, not proven. Bat-Sheva’s family is on the left; scroll right for the Kraków branch.</span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
 <div class="view" id="view" tabindex="0" aria-label="Family tree, scrollable"><div class="size" id="size"><div class="canvas" id="canvas"></div></div></div></section>
 <section class="band" id="person"><div class="in"><div id="panel" aria-live="polite"></div><button class="btn" id="every" aria-expanded="false">Show everyone’s details</button><div id="all" hidden></div></div></section>
-<section class="band tint" id="life"><div class="in"><h2>His life has two gaps: the war, and the ten years before Israel</h2><ol class="life" id="lifeList"></ol></div></section>
-<section class="band" id="missing"><div class="in"><h2>What I couldn’t get, and how you can</h2><p>In order of value. The first three come with a letter you can copy. Ticks are saved in this browser only.</p><div class="jobs" id="jobs"></div></div></section>
+<section class="band tint" id="life"><div class="in"><h2>The war years are still blank</h2><ol class="life" id="lifeList"></ol></div></section>
+<section class="band" id="missing"><div class="in"><h2>What I couldn’t get, and how you can</h2><p>In order of value. Five come with a letter you can copy. Ticks are saved in this browser only.</p><div class="jobs" id="jobs"></div></div></section>
 <section class="band tint" id="ask"><div class="in"><h2>Questions only the family can answer</h2><ul class="plain">
-<li>Is the family Kohanim? The famous rabbinic Schwadrons of Brzeżany and Złoczów were. I found no document linking him to them.</li>
-<li>Did anyone hear him mention Russia, the army, Siberia, Pieszyce or Wrocław? Did he speak Russian?</li>
-<li>Where and when did he marry the mother of his son, and did they come to Israel together? Her papers may name his town or route.</li>
-<li>When did he die, and where is he buried?</li>
+<li>Did Bat-Sheva have older sisters called Szandla (Sheindl) and Sura? Was her birthday on 1 August? Either would confirm the Zamość record.</li>
+<li>Did her parents survive? Did any of her relatives live in Israel or Argentina?</li>
+<li>Where in Russia did her family spend the war?</li>
+<li>Does the name Jawor (in Yiddish, Yavor) mean anything? Were there stories or photos from the school?</li>
+<li>Is the family Kohanim? The famous rabbinic Schwadrons of Brzeżany and Złoczów were. Shimshon’s gravestone doesn’t say “ha-Kohen”, so a link looks less likely.</li>
+<li>Did anyone hear Shimshon mention Russia, the army, Siberia, Pieszyce or Wrocław? Did he speak Russian?</li>
+<li>Where and when did they marry, and where were their children born? Those certificates should name both families.</li>
+<li>Which cemetery are they buried in? Its records may add birth dates.</li>
 <li>Did he receive reparations from Germany? Those claims usually contain a wartime life story.</li>
 <li>Does anyone have his identity card, immigration certificate, old photos or letters from Poland?</li>
-<li>Did he ever mention a cousin in Łódź, a doctor?</li></ul></div></section>
+<li>Did he ever mention a cousin in Łódź, a doctor?</li>
+<li>Did he ever speak of a wife or a child from before the war?</li></ul></div></section>
 <section class="band" id="clashes"><div class="in"><h2>Where the sources disagree</h2><p>The 1957 pages were filled in by a clerk. The 1983 pages are in his own hand, 26 years later. Neither set is always right.</p><table class="stack"><thead><tr><th>Question</th><th>One source</th><th>Another source</th><th>What I would trust</th></tr></thead><tbody id="clashRows"></tbody></table></div></section>
 <section class="band tint" id="others"><div class="in"><h2>Names I found but could not link to him</h2><p>A shared surname or town is a lead, not proof of kinship. Most link to the original record.</p><div class="cols" id="otherList"></div></div></section>
-<section class="band" id="searched"><div class="in"><h2>Searched, with no trace of him</h2><ul class="plain">
-<li>The Polish index of people repressed by the Soviets, and the Russian “Open List” of Soviet victims.</li>
+<section class="band" id="searched"><div class="in"><h2>Searched, with no trace of them</h2><ul class="plain">
+<li>The Polish index of people repressed by the Soviets, for both of them, and the Russian “Open List” of Soviet victims, for Shimshon.</li>
+<li>Yad Vashem’s lists of people evacuated into the Soviet Union, for her family.</li>
 <li>125 of the 131 inventories the Jewish Historical Institute has online. Of the other six, three matter and are listed above.</li>
 <li>The translated memorial books of Zbaraż, Zborów, Złoczów and Berezhany.</li>
 <li>Web searches in Hebrew, English, Polish and Russian.</li></ul>
 <p>Not finding him in an index does not prove he was never there: many indexes are incomplete, and his name has many spellings.</p>
-<footer>Researched and written by Claude, an AI model, at the family’s request, as of 29 December 2026. Check the sources before relying on a detail. “Page of testimony” means a form submitted to Yad Vashem in memory of a victim.</footer></div></section>
+<footer>Researched and written by Claude, an AI model, at the family’s request, as of 30 December 2026. Check the sources before relying on a detail. “Page of testimony” means a form submitted to Yad Vashem in memory of a victim.</footer></div></section>
 <dialog id="box" aria-label="Scanned form"><button id="shut">Close</button><img id="big" alt=""></dialog>
 <script src="data.js"></script>
 <script>{
@@ -100,27 +106,28 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const by=Object.fromEntries(people.map(p=>[p.id,p]));
 const W=136,H=88,P=158,X=c=>10+c*P,Y=[52,200,368,570,690];
 // id: [column, y, width]
-const at={holzman:[4.15,Y[0],240],kornweitz:[0,Y[1]],moshe:[2,Y[1]],fani:[3,Y[1]],roza:[6,Y[1]],salo:[7,Y[1]],hirszberg:[9,Y[1]],
-mina:[0,Y[2]],shimshon:[1,Y[2]],natan:[2,Y[2]],rozaN:[2,Y[2]+H+12],markus:[3,Y[2]],pepa:[3,Y[2]+H+12],jakub:[4,Y[2]],adela:[5,Y[2]],lota:[6,Y[2]],oskar:[7,Y[2]],marian:[8,Y[2]],zofia:[9,Y[2]],
-dad:[1,Y[3]],you:[1,Y[4]],janina:[8.5,Y[3]]};
+const at={holzman:[9.15,Y[0],240],huber:[0,Y[1],294],bparents:[4,Y[1]],kornweitz:[6,Y[1]],moshe:[7,Y[1]],fani:[8,Y[1]],roza:[11,Y[1]],salo:[12,Y[1]],hirszberg:[14,Y[1]],
+rejzl:[0,Y[2]],pesza:[1,Y[2]],szandla:[2,Y[2]],sura:[3,Y[2]],batsheva:[4,Y[2]],shimshon:[5,Y[2]],mina:[6,Y[2]],natan:[7,Y[2]],rozaN:[7,Y[2]+H+12],markus:[8,Y[2]],pepa:[8,Y[2]+H+12],jakub:[9,Y[2]],adela:[10,Y[2]],lota:[11,Y[2]],oskar:[12,Y[2]],marian:[13,Y[2]],zofia:[14,Y[2]],
+dad:[4.5,Y[3]],you:[4.5,Y[4]],janina:[13.5,Y[3]]};
 const wd=i=>at[i][2]||W,mx=i=>X(at[i][0])+wd(i)/2,top=i=>at[i][1],bot=i=>at[i][1]+H,mid=i=>at[i][1]+H/2;
-const full=X(9)+W+10,tall=Y[4]+H+14;
+const full=X(14)+W+10,tall=Y[4]+H+14;
 const ln=(d,dash)=>`<path d="${d}" fill="none" stroke="#e9c9dc" stroke-width="2.5"${dash?' stroke-dasharray="7 6"':''}/>`;
 const wed=(a,b,dash)=>ln(`M${X(at[a][0])+W} ${mid(a)}H${X(at[b][0])}`,dash);
 const kids=(a,b,list)=>{const u=(mx(a)+mx(b))/2,y=334;let s=ln(`M${u} ${mid(a)}V${y}`);const sure=list.filter(k=>k!=='adela').map(mx);s+=ln(`M${Math.min(...sure,u)} ${y}H${Math.max(...sure,u)}`);if(list.includes('adela'))s+=ln(`M${Math.min(...sure)} ${y}H${mx('adela')}`,1);return s+list.map(k=>ln(`M${mx(k)} ${y}V${top(k)}`,k==='adela')).join('')};
 const down=(a,b)=>ln(`M${mx(a)} ${bot(a)}V${top(b)}`);
 const txt=(x,y,t)=>`<text x="${x}" y="${y}" fill="#fff" font-size="14" text-anchor="middle" font-family="Assistant,Arial,sans-serif">${t}</text>`;
-let s=wed('moshe','fani')+wed('roza','salo')+wed('mina','shimshon',1)+wed('marian','zofia',1)+kids('moshe','fani',['shimshon','natan','markus','jakub'])+kids('roza','salo',['adela','lota','oskar','marian']);
-s+=down('kornweitz','mina')+down('hirszberg','zofia')+down('natan','rozaN')+down('markus','pepa')+down('shimshon','dad')+down('dad','you');
+let s=wed('moshe','fani')+wed('roza','salo')+wed('batsheva','shimshon')+wed('shimshon','mina',1)+wed('marian','zofia',1)+kids('moshe','fani',['shimshon','natan','markus','jakub'])+kids('roza','salo',['adela','lota','oskar','marian']);
+s+=ln(`M${mx('kornweitz')} ${bot('kornweitz')}V326a8 8 0 0 1 0 16V${top('mina')}`)+down('bparents','batsheva')+ln(`M${mx('batsheva')} 334H${mx('szandla')}V${top('szandla')}`,1)+ln(`M${mx('sura')} 334V${top('sura')}`,1)+ln(`M${mx('rejzl')} ${bot('huber')}V${top('rejzl')}`)+ln(`M${mx('pesza')} ${bot('huber')}V${top('pesza')}`)+ln(`M${mx('huber')} ${top('huber')}V150H${mx('bparents')}V${top('bparents')}`,1)+down('hirszberg','zofia')+down('natan','rozaN')+down('markus','pepa')+ln(`M${mx('dad')} ${mid('shimshon')}V${top('dad')}`)+down('dad','you');
 s+=ln(`M${mx('janina')} ${mid('marian')}V${top('janina')}`,1);
-s+=ln(`M${X(4.15)} ${mid('holzman')}H${mx('fani')}V${top('fani')}`)+ln(`M${X(4.15)+240} ${mid('holzman')}H${mx('roza')}V${top('roza')}`,1);
+s+=ln(`M${X(9.15)} ${mid('holzman')}H${mx('fani')}V${top('fani')}`)+ln(`M${X(9.15)+240} ${mid('holzman')}H${mx('roza')}V${top('roza')}`,1);
 s+=ln(`M${mx('moshe')} ${top('moshe')}V24H${mx('salo')}V${top('salo')}`,1);
-s+=txt((mx('moshe')+mx('salo'))/2,17,'probably brothers')+txt(mx('roza')-62,mid('holzman')-9,'probably sisters');
+s+=txt((mx('moshe')+mx('salo'))/2,17,'probably brothers')+txt((mx('huber')+mx('bparents'))/2,142,'mothers probably sisters')+txt(mx('roza')-62,mid('holzman')-9,'probably sisters');
 $('canvas').style.cssText=`width:${full}px;height:${tall}px`;
 $('canvas').innerHTML=`<svg width="${full}" height="${tall}" aria-hidden="true">${s}</svg>`+Object.keys(at).map(i=>{const p=by[i];return `<button class="node ${p.st.split(' ')[0]}" data-p="${i}" aria-pressed="false" style="left:${X(at[i][0])}px;top:${top(i)}px;width:${wd(i)}px;height:${H}px"><b>${esc(short(p))}</b><small>${esc(p.c)}</small>${p.st==='Family'?'':`<small>${p.st}</small>`}</button>`}).join('');
-function short(p){return ({shimshon:'Shimshon',mina:'Mina, née Kornweitz',moshe:'Moshe-Yehuda (Moritz)',fani:'Fani, née Holzman',natan:'Natan (Nadek)',rozaN:'Roza, Natan’s wife',markus:'Markus (Mundek)',pepa:'Pepa, Markus’s wife',jakub:'Jakub (Kuba)',roza:'Roza, née Holzman',salo:'Salo (Salomon)',adela:'Adela',lota:'Lota',oskar:'Oskar Jakub',marian:'Dr. Marian (Maniek)',zofia:'Zofia, née Hirszberg',janina:'Janina',dad:'His son'})[p.id]||p.n}
+function short(p){return ({shimshon:'Shimshon',batsheva:'Bat-Sheva',bparents:'Shalom and Chaya-Rachya',szandla:'Szandla Fajga',sura:'Sura',huber:'Chana and Avraham Huber',rejzl:'Rejzl Huber',pesza:'Pesza Huber',mina:'Mina, née Kornweitz',moshe:'Moshe-Yehuda (Moritz)',fani:'Fani, née Holzman',natan:'Natan (Nadek)',rozaN:'Roza, Natan’s wife',markus:'Markus (Mundek)',pepa:'Pepa, née Rossman',jakub:'Jakub (Kuba)',roza:'Roza, née Holzman',salo:'Salo (Salomon)',adela:'Adela',lota:'Lota',oskar:'Oskar Jakub',marian:'Dr. Marian (Maniek)',zofia:'Zofia, née Hirszberg',janina:'Janina',dad:'Their son'})[p.id]||p.n}
 const link=k=>{const[a,u]=src[k];return u?`<a href="${u}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)};
-const scan=n=>{const c=String(n).includes('mother');return `<button data-img="forms/${n}.jpg"><img loading="lazy" src="forms/${n}.jpg" alt="${c?'Handwritten line: Roza, née Holzman':'Scanned page of testimony'}">${c?'“Roza, née Holzman”, from an acquaintance’s page for Oskar':'Form '+n+', '+([194,208,212,216,226].includes(n)?'1983':'1957')}</button>`};
+const cap={'157-mother-line':['Handwritten line: Roza, née Holzman','“Roza, née Holzman”, from an acquaintance’s page for Oskar'],'grave-shimshon':['Shimshon’s gravestone in Hebrew','His gravestone: “son of Mauritius and Fani”, died 18 Sivan 5752'],'grave-bat-sheva':['Bat-Sheva’s gravestone in Hebrew','Her gravestone: “daughter of Shalom and Chaya-Rachya”, died 28 Kislev 5752']};
+const scan=n=>{const c=cap[n];return `<button data-img="forms/${n}.jpg"><img loading="lazy" src="forms/${n}.jpg" alt="${c?c[0]:'Scanned page of testimony'}">${c?c[1]:n>999?'Bat-Sheva’s page, 1957':'Form '+n+', '+([194,208,212,216,226].includes(n)?'1983':'1957')}</button>`};
 const card=p=>`<article class="who${p.forms.length?'':' solo'}"><div><header><h3>${esc(p.n)}</h3>${p.he?`<span lang="he" dir="rtl" style="text-align:left">${esc(p.he)}</span>`:''}<p>${esc(p.rel)}</p>${p.st==='Family'?'':`<span class="tag ${p.st.split(' ')[0]}">${p.st}</span>`}</header><dl>${p.f.map(([l,t,k,q])=>`<div><dt>${esc(l)}${q?`<br><span class="likely">${q==='possible'?'Possible':'Likely'}</span>`:''}</dt><dd>${esc(t)}${k.length?`<span class="src">Source: ${k.map(link).join(', ')}</span>`:''}</dd></div>`).join('')}</dl>${p.x?`<p class="note">${esc(p.x)}</p>`:''}</div>${p.forms.length?`<div class="scans">${p.forms.map(scan).join('')}</div>`:''}</article>`;
 const pick=i=>{document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.p===i));$('panel').innerHTML=card(by[i])};
 $('canvas').addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;pick(n.dataset.p);const r=$('person').getBoundingClientRect();if(r.top>innerHeight*.7)$('person').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
@@ -128,6 +135,7 @@ pick('shimshon');
 let z=1;const room=()=>{const c=getComputedStyle($('view'));return $('view').clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-2};const zoom=v=>{z=Math.max(.35,Math.min(1.5,v));$('canvas').style.transform=`scale(${z})`;$('size').style.cssText=`width:${full*z}px;height:${tall*z}px`};
 const fit=()=>zoom(room()/full);
 zoom(1);if(room()>full*.8)zoom(Math.min(1,room()/full));
+$('view').scrollLeft=Math.max(0,(mx('shimshon')-($('view').clientWidth>700?60:0))*z-$('view').clientWidth/2);
 $('in').onclick=()=>zoom(z+.15);$('out').onclick=()=>zoom(z-.15);$('fit').onclick=fit;
 $('every').onclick=()=>{const a=$('all'),o=a.hidden;if(!a.innerHTML)a.innerHTML=people.filter(p=>p.st!=='Family').map(card).join('');a.hidden=!o;$('every').setAttribute('aria-expanded',o);$('every').textContent=o?'Hide everyone’s details':'Show everyone’s details'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(b){$('big').src=b.dataset.img;$('big').alt=b.querySelector('img').alt;$('box').showModal();$('box').scrollTop=0}});

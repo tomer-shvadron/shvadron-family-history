@@ -2,6 +2,11 @@ const YV = id => 'https://collections.yadvashem.org/en/names/' + id;
 const KENN = 'Kraków card file, February 1941';
 const src = {
   family: ['Told by the family'],
+  halM: ['A niece’s page for Mundek, 1999', YV(1138294)], halP: ['A page for Pepa by the same niece, 1999', YV(1166880)],
+  resB: ['Zamość residents list, 1939–42'], resS: ['Zamość residents list, 1939–42'], resF: ['Zamość residents list, 1939–42'],
+  graveS: ['His gravestone'], graveB: ['Her gravestone'],
+  jawor: ['History of Jews in Jawor (Żydoteka Foundation)', 'https://zydowskidolnyslask.pl/miejscowosci/jawor/'], edu: ['Jewish schools archive inventory', 'https://www.jhi.pl/storage/file/core_files/2020/10/28/6b0f6f9e2987d26e52363c7a5e249bba/Wydzia__O_wiaty_303_IX.pdf'],
+  hub: ['Bat-Sheva’s page for Chana, 1957', YV(657606)], pes: ['Bat-Sheva’s page for Pesza, 1957', YV(657590)], rej: ['Bat-Sheva’s page for Rejzl, 1957', YV(657593)],
   f226: ['Shimshon’s page for Fani, 1983', YV(1967583)], f225: ['Shimshon’s page for Fani, 1957', YV(1679206)],
   f194: ['Shimshon’s page for Jakub, 1983', YV(13751079)], f195: ['Shimshon’s page for Jakub, 1957', YV(13751079)],
   f212: ['Shimshon’s page for Markus, 1983', YV(590423)], f214: ['Shimshon’s page for Markus, 1957', YV(1363530)],
@@ -23,25 +28,54 @@ const src = {
 };
 // fact = [label, text, sources, 'likely' when it is an inference]
 const people = [
- {id:'shimshon', n:'Shimshon Shvadron', he:'שמשון שוודרון', c:'Born 1910', st:'Survived', rel:'Signed himself “Shimshon (Salek)” in 1983.', forms:[], f:[
+ {id:'shimshon', n:'Shimshon Shvadron', he:'שמשון שוודרון', c:'1910–1992', st:'Survived', rel:'Signed himself “Shimshon (Salek)” in 1983.', forms:['grave-shimshon'], f:[
   ['Born','October 1910, probably the Tarnopol area.',['family']],
-  ['Parents','Moshe and Fani.',['self','family']],
+  ['Parents','Mauritius (Moshe-Yehuda) and Fani. The gravestone matches the Yad Vashem pages, which confirms that he wrote them.',['graveS','self','family']],
   ['Home','Szeptyckich 25, Tarnopol. He gave this address for his mother, brothers and Mina, so it was probably his too.',['f226','f208'],'likely'],
-  ['After the war','A “Szwadron Samson” filled in a membership form for the Jewish health society in Pieszyce, south-west Poland, in 1946–47. Samson is the Polish form of Shimshon. I saw only the name in the index, not the form.',['toz'],'possible'],
+  ['Headmaster','A Samson Szwadron headed the Peretz Jewish school in Jawor, south-west Poland, in about 1946–48. Samson is the Polish form of Shimshon, and this matches the family story that he was a Jewish school headmaster. A Szwadron also sat on the town’s Jewish committee.',['jawor','family'],'likely'],
+  ['Also after the war','A “Szwadron Samson” filled in a membership form for the Jewish health society in Pieszyce, south-west Poland, in 1946–47. Pieszyce is in the same region as Jawor. I saw only the name in the index, not the form.',['toz'],'possible'],
   ['To Israel','Around 1957.',['family']],
   ['1957','Living in Be’er Sheva when a clerk filled in pages for him on 5 July.',['f225']],
   ['1983','Living in Bat Yam when he wrote five more pages on 31 May.',['f226']],
-  ['Not found','How he survived, his work, and when he died.',[]]],
+  ['Died','19 June 1992 (18 Sivan 5752).',['graveS']],
+  ['Not found','How and where he survived the war.',[]]],
   x:'Yad Vashem shows 1912 as his birth year, but neither form behind that record states it. I kept October 1910.'},
+ {id:'batsheva', n:'Bat-Sheva Shvadron', he:'בת-שבע שוודרון', c:'1920–1991', st:'Survived', rel:'Shimshon’s wife. Her maiden name is known but left out of this public page.', forms:['grave-bat-sheva'], f:[
+  ['Born','1920. She grew up in Zamość, Poland.',['family']],
+  ['On a Zamość list','A Szejwa with her maiden name, single, born 1 August 1920 in Zamość, is on the list of the town’s Jewish residents at Spadek 22. The name, year and town all fit. The entry names no parents.',['resB'],'likely'],
+  ['Parents','Shalom and Chaya-Rachya.',['graveB']],
+  ['In the war','She and her family are thought to have fled to Russia. Her cousin Pesza is recorded in Vinnytsia, Soviet Ukraine, so part of the family did go east.',['family','pes'],'likely'],
+  ['After the war','Kindergarten teacher at the Jewish school Shimshon headed; they met there. The Jawor school had a kindergarten group, and its staff lists for 1947–48 survive in Warsaw.',['family','edu'],'likely'],
+  ['1957','On 5 July, the same day and address as Shimshon, she had 13 pages of testimony filled in: three for relatives, the rest for neighbours and friends from Zamość.',['hub','pes','rej']],
+  ['Died','5 December 1991 (28 Kislev 5752), six months before Shimshon.',['graveB']]],
+  x:'The clerk wrote her name as “Sheva”, and Yad Vashem indexes her as “Sheiva”, “Tova” and even “Shvagron”. That is why these pages are hard to find. She recorded no parents, brothers or sisters as murdered. Being on the residents list does not mean she stayed: another family of five on the same list matches one deported from Volhynia to the Urals in 1940.'},
+ {id:'bparents', n:'Shalom and Chaya-Rachya', he:'שלום וחיה-רכיה', c:'Bat-Sheva’s parents', st:'Fate not found', rel:'Bat-Sheva’s parents.', forms:['grave-bat-sheva'], f:[
+  ['Named','On Bat-Sheva’s gravestone. Their surname is left out of this public page.',['graveB','family']],
+  ['Not found','Their dates and fate. I found neither of them on the Zamość residents list or in Soviet records.',[]]]},
+ {id:'szandla', n:'Szandla Fajga', he:'', c:'Born 1914', st:'Fate not found', rel:'Probably Bat-Sheva’s sister.', forms:[], f:[
+  ['Born','15 May 1914, Zamość. Single.',['resF']],['Work','Seamstress.',['resF']],
+  ['Bat-Sheva’s sister','Same surname and same address, Spadek 22. The entry names no parents.',['resF','resB'],'likely']]},
+ {id:'sura', n:'Sura', he:'', c:'Born 1917', st:'Fate not found', rel:'Probably Bat-Sheva’s sister.', forms:[], f:[
+  ['Born','9 January 1917, Zamość. Single.',['resS']],
+  ['Bat-Sheva’s sister','Same surname and same address, Spadek 22. The entry names no parents.',['resS','resB'],'likely']]},
+ {id:'huber', n:'Chana and Avraham Huber', he:'חנה ואברהם הובר', c:'Chana born 1900', st:'Chana murdered', rel:'Bat-Sheva’s aunt and uncle.', forms:[657606], f:[
+  ['Chana','Born 1900 in Tomaszów Lubelski and lived there. Three children.',['hub']],
+  ['Died','Chana: Tomaszów, “1941”. I found no page for Avraham.',['hub']],
+  ['How they are related','Bat-Sheva signed as Chana’s “sister’s daughter”, so Chana and Chaya-Rachya were probably sisters.',['hub'],'likely']]},
+ {id:'rejzl', n:'Rejzl Huber', he:'רייזל הובר', c:'Born 1920', st:'Murdered', rel:'Bat-Sheva’s cousin.', forms:[657593], f:[
+  ['Born','1920, Zamość. Parents Avraham and Chana.',['rej']],['Married','Her husband also perished. His name appears to be Leizer.',['rej']],['Died','Belzec, “1941”.',['rej']]]},
+ {id:'pesza', n:'Pesza Huber', he:'פשה הובר', c:'Born 1921', st:'Murdered', rel:'Bat-Sheva’s cousin.', forms:[657590], f:[
+  ['Born','1921, Zamość. Parents Avraham and Chana.',['pes']],['Married','Her husband also perished. The form does not name him.',['pes']],['Died','Vinnytsia, Soviet Ukraine, 1941.',['pes']]]},
  {id:'mina', n:'Mina (Minka) Shvadron', he:'מינקה, לבית קורנבייץ', c:'Born 1920', st:'Murdered', rel:'Probably Shimshon’s first wife. Née Kornweitz.', forms:[208], f:[
   ['Born','4 August 1920, Tarnopol.',['f208']],['Parents','Shmuel and Zahava.',['f208']],
   ['Home','Szeptyckich 25, Tarnopol, before and during the war.',['f208']],
-  ['Married to Shimshon','He crossed out one word and wrote בעל, “husband”, as his relationship.',['f208'],'likely']],
+  ['Married to Shimshon','He crossed out one word and wrote בעל, “husband”, as his relationship.',['f208'],'likely'],
+  ['Children','None found. No Shvadron at Yad Vashem names Shimshon or Mina as a parent, and none of the pages he filed is for a child. That is not proof: the 1983 form he used for Mina has no space for children, and many children were never recorded.',['f208']]],
   x:'Yad Vashem’s index calls him her “son”, which is impossible: she was ten years younger. The form also names her spouse as “Moshe”, which I cannot explain.'},
  {id:'kornweitz', n:'Shmuel and Zahava Kornweitz', he:'שמואל וזהבה', c:'Mina’s parents', st:'Fate not found', rel:'Parents of Mina.', forms:[208], f:[
   ['Named','Only on Mina’s page. I found no page for either of them.',['f208']]]},
  {id:'moshe', n:'Moshe-Yehuda (Moritz) Shvadron', he:'משה-יהודה (מוריץ)', c:'Father', st:'Fate not found', rel:'Shimshon’s father.', forms:[194,225], f:[
-  ['Named','As father on his sons’ pages, and as Fani’s husband.',['f194','f212','f216','f225']],
+  ['Named','As father on his sons’ pages, as Fani’s husband, and as “Mauritius” on Shimshon’s gravestone.',['f194','f212','f216','f225','graveS']],
   ['Origin','Probably Załoźce or nearby, where his son Markus and his probable brother Salo were born.',['f214','f220'],'likely'],
   ['Not found','Birth, death, and any page of testimony. Shimshon recorded his mother and brothers but, as far as I found, not his father.',[]]]},
  {id:'fani', n:'Fani Shvadron', he:'פני, לבית הולצמן', c:'Born 1870 or 1885', st:'Murdered', rel:'Shimshon’s mother. Née Holzman.', forms:[225,226], f:[
@@ -63,9 +97,10 @@ const people = [
   ['Father','The form says “not known”.',['f233']]]},
  {id:'markus', n:'Markus (Mundek) Shvadron', he:'מרדכי (מונדק)', c:'Born 1897', st:'Murdered', rel:'Shimshon’s brother. Hebrew name Mordechai.', forms:[212,214], f:[
   ['Born','8 July 1897, Tarnopol (1983 page) or 1898, Załoźce (1957 page).',['f212','f214']],['Work','Teacher.',['f214']],
-  ['Home','Szeptyckich 25, Tarnopol.',['f212']],['Died','Belzec, “1941”.',['f214']]]},
- {id:'pepa', n:'Pepa Shvadron', he:'פפה', c:'Born 1900', st:'Murdered', rel:'Markus’s wife.', forms:[228], f:[
-  ['Born','1900, Tarnopol.',['f228']],['Died','Belzec, “1941”.',['f228']],['Not found','Her maiden name.',[]]]},
+  ['Home','Szeptyckich 25, Tarnopol.',['f212']],['Died','Belzec, “1941”.',['f214']],
+  ['Katowice','A niece recorded a teacher called Mundek Szwadron, born in Tarnopol and married to Pepa. He lived in Katowice before the war, was in Tarnopol during it, and was “taken in transport”, perhaps in 1943.',['halM'],'likely']]},
+ {id:'pepa', n:'Pepa Shvadron', he:'פפה', c:'Born 1900 or 1910', st:'Murdered', rel:'Markus’s wife.', forms:[228], f:[
+  ['Born','1900, Tarnopol.',['f228']],['Died','Belzec, “1941”.',['f228']],['Maiden name','Rossman, daughter of Samuel and Regina née Springer. This page gives her birth year as 1910.',['halP'],'likely']]},
  {id:'jakub', n:'Jakub (Kuba) Shvadron', he:'יעקב (קובה)', c:'Born 1896', st:'Murdered', rel:'Shimshon’s brother.', forms:[194,195], f:[
   ['Born','10 March 1896 (1983 page) or 1887 (1957 page), Tarnopol.',['f194','f195']],['Work','Clerk.',['f195']],
   ['Home','Szeptyckich 25, Tarnopol.',['f194']],['Died','Belzec, “1941”.',['f195']],['Wife','None named in 1957.',['f195']]]},
@@ -104,35 +139,46 @@ const people = [
   ['Named','Only as Zofia’s parents. The mother also appears as Rojza or Faiga.',['zof','straty']]]},
  {id:'janina', n:'Janina Szwadron', he:'ינינה', c:'1932–1944', st:'Murdered', rel:'Marian and Zofia’s daughter.', forms:[], f:[
   ['Born','10 February 1932, Łódź.',['jan','straty']],['Died','1944, aged 12; one record says 10 September.',['jan','straty']]]},
- {id:'dad', n:'His son', he:'', c:'Living family', st:'Family', rel:'Shimshon’s son.', forms:[], f:[
+ {id:'dad', n:'Their son', he:'', c:'Living family', st:'Family', rel:'Son of Shimshon and Bat-Sheva.', forms:[], f:[
   ['Name','Left out, because this page is on the public web. I did not research living relatives.',[]]]},
- {id:'you', n:'His grandchild', he:'', c:'Living family', st:'Family', rel:'Shimshon’s grandchild.', forms:[], f:[['Name','Left out, because this page is on the public web.',[]]]}
+ {id:'you', n:'Their grandchild', he:'', c:'Living family', st:'Family', rel:'Grandchild of Shimshon and Bat-Sheva.', forms:[], f:[['Name','Left out, because this page is on the public web.',[]]]}
 ];
 
 const life = [
- ['October 1910','Born, probably in the Tarnopol area','Told by the family.',''],
+ ['October 1910','Shimshon is born, probably in the Tarnopol area','Told by the family.',''],
+ ['1920','Bat-Sheva is born; she grows up in Zamość','Told by the family.',''],
  ['Before 1939','Family home at Szeptyckich 25, Tarnopol','From the 1983 pages.',''],
- ['1939–1945','No record of him found','His mother, brothers and Mina were murdered. The memorial book counts 139 Jews alive in Tarnopol after liberation, and about 200 more who had been deported to Russia or drafted into the Soviet army.','gap'],
- ['1946–47','Possibly in Pieszyce, Poland','A Samson Szwadron joined the Jewish health society there. Many Jews returning from the USSR settled in that area.','maybe'],
- ['1947–57','No record found','If he left from Poland, an emigration file may exist.','gap'],
+ ['1939–1945','No record of either of them','She is thought to have fled to Russia. His mother, brothers and Mina were murdered. The memorial book counts 139 Jews alive in Tarnopol after liberation, and about 200 more who had been deported to Russia or drafted into the Soviet army.','gap'],
+ ['1946–48','Probably headmaster in Jawor, Poland','A Samson Szwadron headed the Jewish school there. The family story says he met Bat-Sheva, a kindergarten teacher, at the school.','maybe'],
+ ['1948–57','No record found','If he left from Poland, an emigration file may exist.','gap'],
  ['About 1957','Arrives in Israel','Told by the family.',''],
- ['5 July 1957','Records his family in Be’er Sheva','A clerk fills in eleven pages of testimony for him.',''],
- ['31 May 1983','Records them again in Bat Yam','Five pages in his own hand.','']
+ ['5 July 1957','They record their dead in Be’er Sheva','A clerk fills in eleven pages of testimony for him and thirteen for her.',''],
+ ['31 May 1983','He records his family again in Bat Yam','Five pages in his own hand.',''],
+ ['5 December 1991','Bat-Sheva dies','From her gravestone.',''],
+ ['19 June 1992','Shimshon dies','From his gravestone.','']
 ];
 
 const todo = [
- {id:'jhi', t:'The Pieszyce form from 1946–47', top:1, w:'Jewish Historical Institute, Warsaw (genealogy department)', u:'https://www.jhi.pl/en/genealogy/contact-us',
-  get:'Settles whether Samson Szwadron is him. It may give a birth date, address or occupation.',
-  why:'The inventory is online, but the forms are not.',
-  ask:'Dear Genealogy Department,\n\nI am looking for records of my father / grandfather, Shimshon (Samson, Szymszon) Szwadron / Schwadron, born October 1910, probably in the Tarnopol area, son of Mojżesz-Jehuda (Maurycy) and Fani née Holzman.\n\nCould you please send me copies of:\n1. Collection 324 (TOZ), file 1023, Pieszyce branch, membership declarations R–Ż, 1946–1947: Szwadron Samson.\n2. Collection 324 (TOZ), file 394, staff questionnaires, 1946: Schwadron Maurycy (probably his cousin, a physician from Łódź).\n3. Collection 303/I, file 230, parcel correspondence, 1946–1948: Szwadron S. M.\n4. Any survivor registration card (CKŻP) for Samson, Szymszon or Salek Szwadron / Schwadron.\n\nPlease let me know about any fees first.\n\nThank you.'},
+ {id:'jhi', t:'The Jawor school files, 1946–48', top:1, w:'Jewish Historical Institute, Warsaw (genealogy department)', u:'https://www.jhi.pl/en/genealogy/contact-us',
+  get:'Named staff lists of the school and its kindergarten. They could confirm them both, and perhaps give birth dates and where each spent the war.',
+  why:'The inventory is online, but the files are not. The most promising are 1141 (kindergarten staff) and 1818 (personnel).',
+  ask:'Dear Genealogy Department,\n\nI am looking for records of my parents / grandparents, who I believe worked at the Jewish school in Jawor, Lower Silesia, after the war.\n\nShimshon (Samson, Szymszon) Szwadron / Schwadron, born October 1910, probably in the Tarnopol area, son of Mojżesz-Jehuda (Maurycy) and Fani née Holzman. He was head of the school.\n\nBat-Sheva (Batszewa, Szejwa, Szewa) née [ADD MAIDEN NAME], born 1920 (possibly 1 August) in Zamość, daughter of Szalom / Szulim and Chaja. She was a kindergarten teacher.\n\nCould you please check, and send me copies of any pages that mention them:\n1. Collection 303/IX (Education Department), files 1135, 1136, 1138, 1139, 1140, 1141 and 1818: Jawor school and kindergarten, staff lists and personnel files.\n2. Collection 303/IX, files 870–892: personnel files of employees.\n3. Collection 324 (TOZ), file 1023, Pieszyce, membership declarations 1946–1947: Szwadron Samson.\n4. Collection 324 (TOZ), files 931–933: Jawor branch, indexes of persons.\n5. Collection 324 (TOZ), file 394: Schwadron Maurycy, probably his cousin, a physician from Łódź.\n6. Any survivor registration cards (CKŻP) for either of them, including any mention of an earlier marriage or children. His wife before the war was probably Mina née Kornweitz, born 4 August 1920 in Tarnopol.\n\nPlease let me know about any fees first.\n\nThank you.'},
+ {id:'zamosc', t:'Bat-Sheva’s family in Zamość', top:1, w:'State Archive in Zamość', u:'https://www.zamosc.ap.gov.pl/',
+  get:'Shows whether the Szejwa of Spadek 22 is Bat-Sheva, by naming her parents. It may also show the rest of the household.',
+  why:'Yad Vashem shows only a summary of the residents list, with no parents for her. Birth records from 1920 are now old enough to be open.',
+  ask:'Dear Sir or Madam,\n\nI am looking for records of my mother’s / grandmother’s family in Zamość.\n\nSzejwa (Bat-Sheva) [ADD MAIDEN NAME], born 1 August 1920 in Zamość, daughter of Szulim / Szalom and Chaja (Chaja Rachla or similar). Address around 1939: Spadek 22.\nProbable sisters at the same address: Szandla Fajga, born 15 May 1914, and Sura, born 9 January 1917.\n\nCould you please check:\n1. The Jewish birth records of Zamość for these three births.\n2. The marriage record of Szulim / Szalom [ADD SURNAME] and Chaja.\n3. The registers of residents for Spadek 22, and the lists of Jewish residents from 1939–1942.\n\nPlease let me know about any fees first.\n\nThank you.'},
  {id:'ushmm', t:'A free search by the US Holocaust Museum', top:1, w:'Holocaust Survivors and Victims Resource Center, Washington', u:'https://www.ushmm.org/remember/resources-holocaust-survivors-victims/individual-research',
   get:'Its staff search for free, including the Arolsen records I could not open. It also holds a copy of the Pieszyce file.',
   why:'Needs a personal request. Email: resource-center@ushmm.org.',
-  ask:'Hello,\n\nI would like to request a search for my father / grandfather, Shimshon Shvadron (also Samson or Szymszon Szwadron / Schwadron, nickname Salek), born October 1910, probably in the Tarnopol area, Poland. Parents: Moshe-Yehuda (Moritz) and Fani née Holzman. He survived the Holocaust and came to Israel around 1957.\n\nPlease search the ITS Digital Archive and your other collections. Please also check RG-15.107M (TOZ, collection 324), file 1023, Pieszyce branch, membership declarations 1946–1947, for Szwadron Samson, and file 394 for Schwadron Maurycy.\n\nHis wife before the war was probably Mina née Kornweitz, born 4 August 1920 in Tarnopol.\n\nThank you.'},
- {id:'ipn', t:'His emigration file from about 1957', top:1, w:'Institute of National Remembrance (IPN), Poland', u:'https://archiwum.ipn.gov.pl/',
+  ask:'Hello,\n\nI would like to request a search for my father / grandfather, Shimshon Shvadron (also Samson or Szymszon Szwadron / Schwadron, nickname Salek), born October 1910, probably in the Tarnopol area, Poland. Parents: Moshe-Yehuda (Moritz) and Fani née Holzman. He survived the Holocaust and came to Israel around 1957.\n\nPlease search the ITS Digital Archive and your other collections. Please also check RG-15.107M (TOZ, collection 324), file 1023, Pieszyce branch, membership declarations 1946–1947, for Szwadron Samson, and file 394 for Schwadron Maurycy.\n\nHis wife before the war was probably Mina née Kornweitz, born 4 August 1920 in Tarnopol. Please check for any children of theirs.\n\nPlease also search for his later wife, Bat-Sheva (Batszewa, Szejwa) née [ADD MAIDEN NAME], born 1920 in Zamość, daughter of Szalom / Szulim and Chaja. She may have spent the war in the Soviet Union, perhaps with sisters Szandla Fajga (born 1914) and Sura (born 1917).\n\nThank you.'},
+ {id:'ipn', t:'Their emigration file from about 1957', top:1, w:'Institute of National Remembrance (IPN), Poland', u:'https://archiwum.ipn.gov.pl/',
   get:'Files like this can hold a photo, a life story, addresses and family details. This is the best chance of learning about 1939–1957.',
   why:'Its online search ignored my queries, then blocked me. A file will exist only if he left from Poland, which is not confirmed.',
-  ask:'Dear Sir or Madam,\n\nI am looking for passport and emigration files of my father / grandfather, who I believe left Poland for Israel around 1957.\n\nName: Samson (Szymszon, Shimshon) Szwadron / Schwadron\nBorn: October 1910, probably in the Tarnopol area\nParents: Mojżesz-Jehuda (Maurycy) and Fani née Holzman\nPossible address: Pieszyce (Piotrolesie), Lower Silesia, 1946–1947\n\nCould you please check your collections, especially the Wrocław branch, and tell me how to obtain copies?\n\nThank you.'},
+  ask:'Dear Sir or Madam,\n\nI am looking for passport and emigration files of my father / grandfather, who I believe left Poland for Israel around 1957.\n\nName: Samson (Szymszon, Shimshon) Szwadron / Schwadron\nBorn: October 1910, probably in the Tarnopol area\nParents: Mojżesz-Jehuda (Maurycy) and Fani née Holzman\nWife: Bat-Sheva (Batszewa, Szejwa) née [ADD MAIDEN NAME], born 1920 in Zamość, daughter of Szalom / Szulim and Chaja\nPossible addresses: Jawor and Pieszyce (Piotrolesie), Lower Silesia, 1946–1948\n\nI would also like to know whether his papers mention an earlier marriage (probably to Mina née Kornweitz, born 1920 in Tarnopol) or children.\n\nCould you please check your collections, especially the Wrocław branch, and tell me how to obtain copies?\n\nThank you.'},
+ {id:'mina', t:'A marriage or child of Shimshon and Mina', w:'Civil Registry Office, Warsaw (registers from former eastern Poland)', u:'https://warszawa19115.pl/en/-/ksiegi-aktow-stanu-cywilnego-znajdujace-sie-w-usc-m-st-warszawy-ksiegi-zabuzanskie',
+  get:'A marriage record would prove Mina was his wife. A birth record would show whether they had a child.',
+  why:'These registers are not online, and many are missing. Marriages open after 80 years and births after 100, so a close relative may have to ask. The AGAD archive also lists Tarnopol births for 1919–1938 with some marriage certificates.',
+  ask:'Dear Sir or Madam,\n\nI am looking for Jewish civil records from Tarnopol, about 1937–1943.\n\nHusband: Samson (Szymszon) Szwadron / Schwadron, born October 1910, son of Mojżesz-Jehuda (Maurycy) and Fani née Holzman.\nWife: Mina (Minka) née Kornweitz, born 4 August 1920 in Tarnopol, daughter of Samuel (Szmuel) and Zahava (perhaps Golda or Złata).\nAddress: Szeptyckich 25, Tarnopol.\n\nCould you please check for:\n1. Their marriage record.\n2. The birth record of any child of theirs.\n\nI am a direct descendant of Samson Szwadron. Please tell me which documents you need from me, and about any fees.\n\nThank you.'},
  {id:'krakow', t:'The Kraków cards, with photographs', w:'National Archives in Kraków, or Yad Vashem', u:'https://ank.gov.pl/en/contact/',
   get:'Possibly photographs of Salo, Roza and Oskar. The file is described as including photographs.',
   why:'Yad Vashem’s site shows the text of these cards, not the cards. Ask for the Kennkarte card file of Kraków’s Jews, nos. 3001–3256, February 1941: Salomon, Rosa and Ozjasz Jakub Schwardron (spelled this way), Kołłątaja 12.'},
@@ -145,15 +191,12 @@ const todo = [
  {id:'arolsen', t:'Arolsen Archives', w:'Online search and inquiry form', u:'https://arolsen-archives.org/en/archive/inquiry/',
   get:'Camp, displaced-person and tracing records.',
   why:'The site opened but would not run my searches. Try Szwadron and Schwadron with Samson, Szymszon and Salek.'},
- {id:'israel', t:'His Israeli immigration file', w:'Population and Immigration Authority, or the Israel State Archives', u:'https://www.gov.il/en/departments/population_and_immigration_authority',
+ {id:'israel', t:'Their Israeli immigration files', w:'Population and Immigration Authority, or the Israel State Archives', u:'https://www.gov.il/en/departments/population_and_immigration_authority',
   get:'Arrival date, the country he came from, marital status and declared birthplace.',
   why:'The State Archives site blocked me, and personal files probably need a request from close family.'},
- {id:'grave', t:'Burial record and gravestone', w:'Burial society (חברה קדישא) serving Bat Yam',
-  get:'Date of death, plot, and usually his father’s name. If it says הכהן, a link to the famous rabbinic Schwadrons becomes more plausible.',
-  why:'The grave-search sites blocked me. You will need his approximate year of death.'},
  {id:'trees', t:'Family-tree sites', w:'MyHeritage and Geni', u:'https://www.myheritage.com/',
   get:'Trees by unknown relatives, perhaps from Salo’s or the Holzman side.',
-  why:'Both block automated access. Search Szwadron with Łódź and Kraków, and Holzman with Kopyczyńce.'},
+  why:'Both block automated access. Search Szwadron with Łódź and Kraków, Holzman with Kopyczyńce, and Bat-Sheva’s maiden name with Zamość.'},
  {id:'soviet', t:'Soviet army and prisoner records', w:'Pamyat Naroda and Memorial', u:'https://pamyat-naroda.ru/',
   get:'Evidence that he was in the Red Army or a Soviet camp.',
   why:'Both refused or timed out. Search Швадрон with Самсон, Шимшон or Семён, born 1910.'},
@@ -170,6 +213,8 @@ const clash = [
  ['Shimshon’s birth','October 1910 (family)','1912 (Yad Vashem index)','1910: neither form behind the index states a date'],
  ['Jakub’s birth','1887 (1957)','10 March 1896 (1983)','1896: a full date, in his own hand'],
  ['Natan’s birth','1909 (1957)','9 February 1903 (1983)','1903, for the same reason'],
+ ['Pepa’s birth','1900 (Shimshon, 1957)','1910 (her family, 1999)','Open'],
+ ['Mundek and Pepa’s home','Tarnopol (Shimshon)','Katowice before the war (her family)','Probably both: Katowice, then back to Tarnopol'],
  ['Natan’s home','Lwów (1957)','Tarnopol (1983)','Open. He may have moved'],
  ['Salo’s and Roza’s births','1883 and 1885 (1957)','1872 for both (1941 card)','1872: official, and recorded in their lifetime'],
  ['Shimshon’s tie to his brothers','“Brother” (1957)','“Son” (1983)','Brother: the parents’ names match'],
@@ -177,6 +222,15 @@ const clash = [
 ];
 
 const others = [
+ ['Bat-Sheva’s neighbours and friends, Zamość',[
+  ['Majta Drong','Born 1884. Neighbour, wife of Baruch.',YV(657186)],
+  ['Daniel and Reizl Drong','Born 1904 and 1906. Neighbours. Their son Moshe was 8.',YV(1537561)],
+  ['Judko Jidel and Roza Drong','Born 1907 and 1910. Neighbours. He was a butcher.',YV(809618)],
+  ['Boruch Ajler','Born 1888. Teacher and neighbour.',YV(1291645)],
+  ['Alte Ajler','Born 1914. Friend, daughter of Boruch.',YV(1291644)],
+  ['Rywka Felsztejn','Born 1920. Friend.',YV(1613431)],
+  ['Jakob Felsztejn','Born 1917. Friend.',YV(745449)],
+  ['Lea Zycer','Born 16 September 1920. Friend.',YV(15815793)]]],
  ['Possible post-war traces',[
   ['Szwadron S. M.','Relief-parcel letters, Poland, 1946–48. Could be Shimshon.','https://collections.ushmm.org/findingaids/RG-15.246_01_fnd_en.pdf'],
   ['Marek Szwadron','Health society member, Wrocław, 1946–47.',src.toz[1]]]],
